@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Green Scape – Gardening & Eco-Friendly Shopping</title>
+  <meta name="description" content="Green Scape — practical gardening tips, native-plant guides, composting, and an eco-friendly shop for sustainable garden supplies." />
+  <meta name="theme-color" content="#2e7d32" />
+  <style>
+    :root{
+      --brand:#2e7d32;
+      --brand-dark:#1b5e20;
+      --muted:#6b8f6b;
+      --bg:#e8f5e9;
+      --card:#ffffff;
+      --radius:12px;
+      --max-width:1100px;
+      --gap:18px;
+      --shadow:0 6px 20px rgba(46,125,50,0.08);
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:#213926}
+    header{background:linear-gradient(90deg,var(--brand),var(--brand-dark)); color:#fff;padding:28px 18px}
+    .wrap{max-width:var(--max-width);margin: -36px auto 60px;padding:0 18px}
+    .hero{display:flex;gap:24px;align-items:center;justify-content:space-between}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));backdrop-filter: blur(4px);padding:22px;border-radius:16px;box-shadow:var(--shadow);flex:1}
+    .hero h1{margin:0;font-size:28px;line-height:1.05}
+    .hero p{margin:10px 0 0;color:var(--glass)}
+
+    main{max-width:var(--max-width);margin:40px auto;padding:0 18px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:var(--gap)}
+
+    /* left column */
+    .panel{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .tips-list{display:grid;gap:12px}
+    .tip{display:flex;gap:12px;align-items:flex-start}
+    .tip .emoji{font-size:22px}
+
+    .search-row{display:flex;gap:10px;margin-bottom:12px}
+    input[type="search"], select{flex:1;padding:10px;border-radius:10px;border:1px solid #e0e0e0}
+
+    /* product cards */
+    .product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .product{background:#f6fff5;padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.03);display:flex;flex-direction:column;gap:8px}
+    .product .title{font-weight:600}
+    .product .meta{font-size:13px;color:var(--muted)}
+    .product .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+    .btn{background:var(--brand);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--brand);border:1px solid rgba(46,125,50,0.12)}
+
+    /* right column/cart */
+    aside{position:sticky;top:20px}
+    .cart-items{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+    .cart-item{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#fff;border-radius:10px;border:1px solid rgba(0,0,0,0.03)}
+
+    /* utilities */
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+
+    footer{max-width:var(--max-width);margin:40px auto;padding:18px;color:var(--muted);text-align:center}
+
+    /* responsive */
+    @media (max-width:920px){.grid{grid-template-columns:1fr} .product-grid{grid-template-columns:repeat(2,1fr)} .wrap{margin-top:0}}
+    @media (max-width:560px){.product-grid{grid-template-columns:1fr} .hero{flex-direction:column;align-items:flex-start} header{padding:18px}}
+
+    /* accessibility focus */
+    button:focus, a:focus, input:focus{outline:3px solid rgba(46,125,50,0.15);outline-offset:2px}
+
+    /* simple badge */
+    .badge{background:#e6f4ea;color:var(--brand);padding:6px 8px;border-radius:999px;font-weight:600;font-size:13px}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="max-width:var(--max-width);margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden focusable="false"><circle cx="12" cy="12" r="10" fill="#A5D6A7"/><path d="M7 13c1.5-2 4-4 8-2" stroke="#1B5E20" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <div style="font-weight:700">Green Scape</div>
+          <div class="small muted">Gardening tips • Sustainable shop</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation" style="display:flex;gap:12px;align-items:center">
+        <a href="#tips" style="color:#fff;text-decoration:none">Tips</a>
+        <a href="#shop" style="color:#fff;text-decoration:none">Shop</a>
+        <a href="#contact" style="color:#fff;text-decoration:none" class="btn" role="button">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div class="hero-card">
+        <h1>Practical gardening tips & easy eco-friendly shopping</h1>
+        <p class="small muted">From composting to low-water landscaping — and a curated shop of sustainable tools and supplies.</p>
+        <div style="margin-top:16px;display:flex;gap:10px">
+          <button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Browse Shop</button>
+          <button class="btn ghost" onclick="openTipsModal()">Quick Tips</button>
+        </div>
+      </div>
+      <div style="width:320px;background:linear-gradient(180deg,#fff,#f3fff4);border-radius:16px;padding:18px;box-shadow:var(--shadow)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:14px;color:var(--muted)">Cart</div>
+            <div style="font-weight:700;font-size:18px">Your eco picks</div>
+          </div>
+          <div class="badge" id="cartCount">0</div>
+        </div>
+        <div id="miniCart" style="margin-top:12px"></div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn" onclick="checkout()">Checkout</button>
+          <button class="btn ghost" onclick="clearCart()">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" style="max-width:var(--max-width);margin-top:18px">
+      <!-- left: tips + shop -->
+      <div>
+        <div id="tips" class="panel">
+          <h2>🌿 Quick Gardening Tips</h2>
+          <div class="tips-list">
+            <div class="tip"><div class="emoji">🌱</div><div><strong>Start with compost:</strong> turn kitchen scraps into nutrient-rich soil. A small tumbling composter works well for balconies.</div></div>
+            <div class="tip"><div class="emoji">💧</div><div><strong>Collect rainwater:</strong> use barrels or buckets to lower water bills and help plants in dry months.</div></div>
+            <div class="tip"><div class="emoji">🌼</div><div><strong>Choose native plants:</strong> they need less water and support local pollinators.</div></div>
+            <div class="tip"><div class="emoji">🪴</div><div><strong>Repurpose containers:</strong> use old wooden crates, ceramic mugs, or biodegradable pots for seedlings.</div></div>
+            <div class="tip"><div class="emoji">♻️</div><div><strong>Say no to single-use plastic:</strong> opt for bamboo tools, recycled pots, and refillable supplies.</div></div>
+          </div>
+        </div>
+
+        <div id="shop" class="panel" style="margin-top:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h2 style="margin:0">🌱 Eco-Friendly Shop</h2>
+            <div class="small muted">Support sustainable brands</div>
+          </div>
+
+          <div class="search-row">
+            <input type="search" id="search" placeholder="Search products..." aria-label="Search products" oninput="renderProducts()">
+            <select id="filter" onchange="renderProducts()" aria-label="Filter by category">
+              <option value="all">All categories</option>
+              <option value="tools">Tools</option>
+              <option value="pots">Pots & planters</option>
+              <option value="soil">Soil & compost</option>
+            </select>
+          </div>
+
+          <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        </div>
+
+        <div class="panel" style="margin-top:18px">
+          <h3>How we choose products</h3>
+          <ul>
+            <li>Made from renewable or recycled materials</li>
+            <li>Durable and repairable</li>
+            <li>Minimal packaging</li>
+            <li>Transparent supply chain</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- right: cart & contact -->
+      <aside>
+        <div class="panel">
+          <h3 style="margin-top:0">Your Cart</h3>
+          <div id="cartItems" class="cart-items" aria-live="polite"></div>
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+            <div class="small muted">Total</div>
+            <div style="font-weight:700" id="cartTotal">₹0</div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" onclick="checkout()">Checkout</button>
+            <button class="btn ghost" onclick="clearCart()">Clear cart</button>
+          </div>
+        </div>
+
+        <div id="contact" class="panel" style="margin-top:18px">
+          <h3>Contact & Subscribe</h3>
+          <form onsubmit="subscribe(event)">
+            <label class="small" for="email">Email</label>
+            <input id="email" type="email" required placeholder="you@domain.com" style="width:100%;padding:10px;margin-top:6px;border-radius:10px;border:1px solid #e8e8e8">
+            <button class="btn" style="margin-top:10px">Subscribe</button>
+          </form>
+          <div class="small muted" style="margin-top:12px">We won't share your email. Unsubscribe anytime.</div>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> Green Scape — Built with ♻️ for greener living
+  </footer>
+
+  <!-- Tips modal (simple) -->
+  <div id="tipsModal" role="dialog" aria-modal="true" aria-hidden="true" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px">
+    <div style="background:#fff;padding:18px;border-radius:12px;max-width:520px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.2)">
+      <h3>Quick Tips</h3>
+      <ul>
+        <li>Water early morning or late evening to reduce evaporation.</li>
+        <li>Use mulch to retain moisture and reduce weeds.</li>
+        <li>Rotate vegetables and allow beds to rest.</li>
+      </ul>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn ghost" onclick="closeTipsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- sample product data ---
+    const PRODUCTS = [
+      {id:1,title:'Bamboo Gardening Tools (3-piece)',category:'tools',price:599,meta:'Durable bamboo handles with stainless heads'},
+      {id:2,title:'Biodegradable Seedling Pots (10)',category:'pots',price:249,meta:'Peat-free, compostable'},
+      {id:3,title:'Organic Soil Mix (10L)',category:'soil',price:399,meta:'Ready-to-use, slow-release nutrients'},
+      {id:4,title:'Reusable Spray Bottle',category:'tools',price:199,meta:'Glass bottle with brass nozzle'},
+      {id:5,title:'Recycled Plastic Planter (20cm)',category:'pots',price:349,meta:'Made from post-consumer recycled plastic'},
+      {id:6,title:'Compost Starter Kit',category:'soil',price:899,meta:'Everything you need to begin composting at home'}
+    ];
+
+    // --- cart state stored in localStorage ---
+    const CART_KEY = 'green_scape_cart_v1';
+    let cart = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+
+    function saveCart(){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); renderCart(); }
+
+    // --- render product grid ---
+    function renderProducts(){
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const filter = document.getElementById('filter').value;
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      const list = PRODUCTS.filter(p => (filter === 'all' || p.category === filter) && (p.title.toLowerCase().includes(q) || p.meta.toLowerCase().includes(q)));
+      if(list.length === 0){ grid.innerHTML = '<div class="muted small">No products match your search.</div>'; return }
+      for(const p of list){
+        const el = document.createElement('div'); el.className = 'product';
+        el.innerHTML = `<div style="display:flex;align-items:center;gap:12px"><div style="width:56px;height:56px;border-radius:8px;background:#eaf8ef;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--brand)">${p.title.split(' ')[0]}</div><div style="flex:1"><div class="title">${escapeHtml(p.title)}</div><div class="meta">${escapeHtml(p.meta)}</div></div></div><div class="row"><div style="font-weight:700">₹${p.price}</div><div><button class="btn" onclick="addToCart(${p.id})">Add</button></div></div>`;
+        grid.appendChild(el);
+      }
+    }
+
+    function escapeHtml(str){ return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"})[c]); }
+
+    // --- cart functions ---
+    function addToCart(id){
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+      flashCartCount();
+    }
+    function removeFromCart(id){ if(cart[id]){ cart[id]--; if(cart[id] <= 0) delete cart[id]; saveCart(); } }
+    function clearCart(){ cart = {}; saveCart(); }
+
+    function renderCart(){
+      const itemsEl = document.getElementById('cartItems'); itemsEl.innerHTML = '';
+      const mini = document.getElementById('miniCart'); mini.innerHTML = '';
+      let total = 0; let count = 0;
+      for(const idStr of Object.keys(cart)){
+        const id = Number(idStr); const qty = cart[id]; const p = PRODUCTS.find(x=>x.id===id);
+        if(!p) continue; total += p.price * qty; count += qty;
+        const item = document.createElement('div'); item.className = 'cart-item';
+        item.innerHTML = `<div><div style="font-weight:600">${escapeHtml(p.title)}</div><div class="small muted">₹${p.price} × ${qty}</div></div><div style="display:flex;gap:8px;align-items:center"><button class="btn ghost" onclick="removeFromCart(${id})" aria-label="Remove one ${escapeHtml(p.title)}">-</button><button class="btn" onclick="addToCart(${id})" aria-label="Add one ${escapeHtml(p.title)}">+</button></div>`;
+        itemsEl.appendChild(item);
+
+        // mini cart entry
+        const miniItem = document.createElement('div'); miniItem.style.marginBottom = '8px'; miniItem.innerHTML = `<div style="display:flex;justify-content:space-between"><div class="small">${escapeHtml(p.title)} x ${qty}</div><div class="small">₹${p.price*qty}</div></div>`;
+        mini.appendChild(miniItem);
+      }
+      document.getElementById('cartTotal').textContent = `₹${total}`;
+      document.getElementById('cartCount').textContent = count;
+      saveCartToStorageSilently();
+    }
+
+    // Save without triggering render loop (already saved in saveCart normally)
+    function saveCartToStorageSilently(){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+
+    function flashCartCount(){ const el = document.getElementById('cartCount'); el.animate([{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:300}); }
+
+    function checkout(){
+      if(Object.keys(cart).length===0){ alert('Your cart is empty — add something eco-friendly first 🌱'); return }
+      // This is a demo checkout — in a real site you'd integrate payment & order backend.
+      alert('Demo checkout — thank you! Order summary will be emailed after real integration.');
+      clearCart();
+    }
+
+    // --- simple subscribe handler ---
+    function subscribe(e){ e.preventDefault(); const email = document.getElementById('email').value; alert('Thanks — ' + email + ' subscribed (demo)'); e.target.reset(); }
+
+    // --- tips modal ---
+    function openTipsModal(){ const m=document.getElementById('tipsModal'); m.style.display='flex'; m.setAttribute('aria-hidden','false'); }
+    function closeTipsModal(){ const m=document.getElementById('tipsModal'); m.style.display='none'; m.setAttribute('aria-hidden','true'); }
+
+    // --- init ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts(); renderCart();
+
+    // keyboard accessibility for modal: close on Esc
+    document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeTipsModal(); } });
+  </script>
+</body>
+</html>
